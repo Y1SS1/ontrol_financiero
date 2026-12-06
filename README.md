@@ -5,4 +5,5 @@ Dashboard ejecutivo desarrollado con **React, TypeScript, Vite, Tailwind CSS y R
 ### Ejecución rápida
 ```bash
 npm install && npm run dev
+
 Luego abre http://localhost:5173 y arrastra tus archivos Excel
