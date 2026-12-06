@@ -1,0 +1,6 @@
+{
+  "name": "Control Ejecutivo GORE & Aportes Privados",
+  "description": "Dashboard ejecutivo de control financiero, presupuestario, técnico y seguimiento DAF para proyectos con financiamiento GORE y aportes privados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
