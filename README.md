@@ -1,1 +1,8 @@
-# 📊 Control Financiero y Técnico de Proyectos (GORE) — Dashboard ejecutivo desarrollado con React, TypeScript, Vite, Tailwind CSS y Recharts para visualizar en tiempo real el presupuesto, compromisos DAF, aportes privados/internacionales y avance físico de convenios mediante planillas Excel (`.xlsx`), procesando todos los datos de forma 100% local y privada en el navegador con `SheetJS` (`xlsx`) en vista consolidada o por proyecto; para ejecutarlo localmente instala las dependencias con `npm install`, levanta el servidor con `npm run dev` y abre `http://localhost:5173` para arrastrar tus archivos.
+# 📊 Control Financiero y Técnico de Proyectos (GORE)
+
+Dashboard ejecutivo desarrollado con **React, TypeScript, Vite, Tailwind CSS y Recharts** para visualizar presupuesto, compromisos DAF, aportes privados/internacionales y avance físico desde planillas Excel (`.xlsx`), procesando todo localmente en el navegador con `SheetJS`.
+
+### Ejecución rápida
+```bash
+npm install && npm run dev
+Luego abre http://localhost:5173 y arrastra tus archivos Excel
