@@ -19,34 +19,34 @@ export function TopBar({
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Institutional brand wordmark (single line) */}
+      <div className="mx-auto flex min-h-12 max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-1.5 sm:px-6">
+        {/* Zone 1: Institutional brand wordmark */}
         <button
           type="button"
           onClick={() => onSelectView('consolidated')}
-          className="flex shrink-0 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+          className="flex shrink-0 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#0F172A] text-xs font-bold tracking-tight text-white"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0F172A] text-[11px] font-bold tracking-tight text-white"
           >
             CF
           </span>
-          <span className="whitespace-nowrap font-['Plus_Jakarta_Sans'] text-base font-bold tracking-tight text-[#0F172A]">
+          <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold tracking-tight text-[#0F172A] sm:text-base">
             Control Financiero GORE
           </span>
         </button>
 
-        {/* Zone 2: View selector (Consolidated + Individual loaded projects) */}
+        {/* Zone 2: View selector (Consolidated + Individual loaded projects, wrapping cleanly without scroll or truncation) */}
         {projects.length > 0 ? (
           <nav
             aria-label="Selector de vista de proyectos"
-            className="clean-scroll flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1"
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-0.5"
           >
             <button
               type="button"
               onClick={() => onSelectView('consolidated')}
-              className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] ${
                 activeView === 'consolidated'
                   ? 'bg-[#0F172A] text-white'
                   : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
@@ -55,7 +55,7 @@ export function TopBar({
               Vista Consolidada (Todos los Proyectos)
             </button>
 
-            <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-[#E2E8F0]" />
+            <span aria-hidden="true" className="mx-0.5 h-3.5 w-px shrink-0 bg-[#E2E8F0]" />
 
             {projects.map((project) => {
               const isActive = activeView === project.id;
@@ -63,7 +63,7 @@ export function TopBar({
               return (
                 <div
                   key={project.id}
-                  className={`group flex shrink-0 items-center rounded-md transition-colors duration-150 ${
+                  className={`group flex items-center rounded-md transition-colors duration-150 ${
                     isActive
                       ? 'bg-[#1E3A8A] text-white'
                       : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
@@ -72,8 +72,7 @@ export function TopBar({
                   <button
                     type="button"
                     onClick={() => onSelectView(project.id)}
-                    title={project.name}
-                    className="flex items-center gap-2 whitespace-nowrap py-1.5 pl-3 pr-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+                    className="flex items-center gap-1.5 py-1 pl-2.5 pr-1 text-left text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
                   >
                     <span
                       aria-hidden="true"
@@ -81,7 +80,7 @@ export function TopBar({
                         isActive ? 'ring-2 ring-white/50' : ''
                       } ${tl.dotClass}`}
                     />
-                    <span className="max-w-[150px] truncate">{project.shortName}</span>
+                    <span className="break-words">{project.name}</span>
                   </button>
                   <button
                     type="button"
@@ -90,13 +89,13 @@ export function TopBar({
                       onRemoveProject(project.id);
                     }}
                     aria-label={`Quitar proyecto ${project.name}`}
-                    className={`mr-1 rounded p-1 transition-colors ${
+                    className={`mr-1 rounded p-0.5 transition-colors ${
                       isActive
                         ? 'text-white/70 hover:bg-white/15 hover:text-white'
                         : 'text-[#94A3B8] hover:bg-[#E2E8F0] hover:text-[#0F172A]'
                     }`}
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-3 w-3" />
                   </button>
                 </div>
               );
@@ -111,9 +110,9 @@ export function TopBar({
           <button
             type="button"
             onClick={onOpenUploadModal}
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#172554] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#172554] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] sm:text-sm"
           >
-            <Upload className="h-4 w-4" />
+            <Upload className="h-3.5 w-3.5" />
             <span>Cargar Excel</span>
           </button>
         </div>
